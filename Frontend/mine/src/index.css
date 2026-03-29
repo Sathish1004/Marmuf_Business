@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-inter: "Inter", system-ui, sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+
+  /* Custom Pastel Color Palette */
+  --color-sky-blue: #A8D8EA;
+  --color-lavender-blue: #A0AED9;
+  --color-blossom-pink: #D291BC;
+  --color-rose-pink: #C06C84;
+  --color-soft-purple: #8E7DBE;
+  
+  --color-bg-light: #F7F9FC;
+  --color-text-dark: #2D3748;
+  --color-text-light: #718096;
+
+  /* Update Primary tokens to point to pastel blue */
+  --color-primary-50: #f0f7fa;
+  --color-primary-100: #dbeef5;
+  --color-primary-200: #bae3f1;
+  --color-primary-300: #8ecdec;
+  --color-primary-400: #5cb3e5;
+  --color-primary-500: #A8D8EA; /* Sky Blue */
+  --color-primary-600: #8dbed0; /* Darker Sky Blue */
+  --color-primary-700: #719eb0;
+  --color-primary-800: #577e90;
+  --color-primary-900: #3f5d6c;
+}
+
+:root {
+  --bg-gradient: linear-gradient(135deg, #A8D8EA 0%, #F7F9FC 50%, #D291BC 100%);
+}
+
+body {
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--color-text-dark);
+  font-family: var(--font-inter);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+@utility btn-primary {
+  @apply bg-gradient-to-r from-sky-blue to-blossom-pink text-white px-6 py-3 rounded-2xl font-semibold shadow-lg shadow-sky-blue/20 hover:shadow-blossom-pink/30 hover:-translate-y-0.5 transition-all duration-300 active:scale-95;
+}
+
+@utility btn-secondary {
+  @apply bg-bg-light border-2 border-lavender-blue text-text-dark px-6 py-3 rounded-2xl font-semibold hover:bg-lavender-blue hover:text-white transition-all duration-300;
+}
+
+@utility card {
+  @apply bg-white border border-lavender-blue/10 rounded-[2rem] shadow-[0_20px_50px_rgba(168,216,234,0.15)] p-8 hover:shadow-[0_20px_60px_rgba(210,145,188,0.2)] transition-all duration-500;
+}
+
+/* Typography Rules */
+h1, h2, h3, h4 {
+  @apply font-semibold tracking-tight;
+}
+
+p {
+  @apply font-normal text-text-light;
+}
